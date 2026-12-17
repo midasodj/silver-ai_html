@@ -1,0 +1,301 @@
+/* Contact details and quick actions share the same line icons. */
+.contact-details,
+.quick-contact {
+  --phone-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 3h3a1.5 1.5 0 0 1 1.47 1.2l.6 3a1.5 1.5 0 0 1-.41 1.36l-1.5 1.5a14 14 0 0 0 5.78 5.78l1.5-1.5a1.5 1.5 0 0 1 1.36-.41l3 .6A1.5 1.5 0 0 1 21 16v3a2 2 0 0 1-2.2 2A17.9 17.9 0 0 1 3 5.2 2 2 0 0 1 5 3Z'/%3E%3C/svg%3E");
+  --mail-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Crect x='2' y='4.5' width='20' height='15' rx='2.5'/%3E%3Cpath d='m3 6 9 7 9-7'/%3E%3C/svg%3E");
+  --pin-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 5.5-8 12-8 12S4 15.5 4 10a8 8 0 1 1 16 0Z'/%3E%3Ccircle cx='12' cy='10' r='2.7'/%3E%3C/svg%3E");
+}
+
+.contact-details {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-4);
+  font-style: normal;
+}
+
+.contact-phone,
+.quick-contact summary { --icon: var(--phone-icon); }
+.contact-email { --icon: var(--mail-icon); }
+.contact-office { --icon: var(--pin-icon); }
+
+.contact-details > *,
+.quick-contact :is(a, button.contact-phone) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.contact-details > *::before,
+.quick-contact summary::before,
+.quick-contact :is(a, button.contact-phone)::before {
+  content: "";
+  flex: none;
+  width: 21px;
+  height: 21px;
+  background: var(--accent);
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.contact-details :is(a, button.contact-phone) {
+  min-height: var(--touch-height);
+  margin: 0;
+  font-size: var(--text-title);
+  font-weight: 550;
+  color: var(--active-line);
+}
+
+.contact-details :is(a, button.contact-phone):hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.contact-office {
+  align-items: flex-start;
+  margin-top: var(--space-4);
+  color: var(--highlight);
+  white-space: pre-line;
+  text-wrap: pretty;
+}
+
+.contact-office::before { margin-top: 2px; }
+
+@media (min-width: 960px) {
+  .contact-details {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--space-5);
+  }
+  .contact-office {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    margin-top: 10px;
+  }
+}
+
+.quick-contact {
+  --edge: clamp(16px, 2vw, 32px);
+  --right: calc(var(--edge) + env(safe-area-inset-right, 0px));
+  --bottom: calc(var(--edge) + env(safe-area-inset-bottom, 0px));
+  --size: 56px;
+  position: fixed;
+  z-index: 6;
+  right: var(--right);
+  bottom: var(--bottom);
+}
+
+.quick-contact summary {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 4px 18px #0006, inset 0 0 0 1px #ffffff30;
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.quick-contact summary::-webkit-details-marker { display: none; }
+.quick-contact summary::before {
+  width: 26px;
+  height: 26px;
+  background: var(--on-accent);
+}
+
+.quick-contact[open] summary {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='m6 6 12 12M18 6 6 18'/%3E%3C/svg%3E");
+}
+
+.quick-contact summary:active { background: var(--active-line); }
+@media (hover: hover) {
+  .quick-contact summary:hover { background: var(--active-line); }
+}
+.quick-contact summary:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.quick-contact-actions {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + var(--space-3));
+  width: min(260px, 100vw - var(--right) - var(--edge));
+  max-height: calc(100dvh - var(--bottom) - var(--size) - 24px);
+  overflow: auto;
+  padding: var(--space-2);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 12px 36px #0008;
+}
+
+.quick-contact :is(a, button.contact-phone) {
+  min-height: 64px;
+  padding: 10px var(--space-3);
+  margin: 0;
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  font-size: var(--text-control);
+  font-weight: 650;
+  line-height: 1.4;
+  outline-offset: -2px;
+}
+
+.quick-contact :is(a, button.contact-phone):is(:hover, :focus-visible) { background: var(--rule); }
+.quick-contact small {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--text-label);
+  font-weight: 450;
+  color: var(--titanium);
+  overflow-wrap: anywhere;
+}
+
+/* Keep the back-to-top link clear of the fixed button at the end of the page. */
+@media (min-width: 681px) {
+  .landing-footer { padding-right: max(var(--gutter), 104px); }
+}
+
+@media (max-width: 680px) {
+  .quick-contact { --size: 50px; }
+  .landing-footer { padding-right: 84px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .quick-contact summary, .quick-contact :is(a, button.contact-phone) { transition: background-color .18s; }
+}
+
+/* The verification dialog is outside the landing page and the news filter. */
+button.contact-phone {
+  padding: 0;
+  text-align: left;
+}
+.quick-contact button.contact-phone { width: 100%; }
+#phone-check {
+  width: min(360px, 100vw - 28px);
+  max-width: none;
+  max-height: calc(100dvh - 28px);
+  padding: clamp(16px, 5vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  margin: auto;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 16px 80px #0009;
+  color-scheme: dark;
+  overscroll-behavior: contain;
+}
+#phone-check::backdrop {
+  background: rgb(3 4 10 / .72);
+  backdrop-filter: blur(4px);
+}
+html:has(#phone-check[open]) { overflow: hidden; }
+#phone-check header,
+.check-image,
+.check-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#phone-check header {
+  justify-content: space-between;
+  margin: -6px -8px 14px 0;
+}
+#phone-title {
+  font-size: 21px;
+  line-height: 1.25;
+  font-weight: 650;
+  letter-spacing: -.035em;
+}
+#phone-check button {
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  min-height: 44px;
+  font: 650 15px/1.25 var(--font-text);
+  padding: 0 10px;
+}
+#phone-check :is(.check-close, .check-new) {
+  flex: none;
+  width: 44px;
+  color: var(--titanium);
+}
+#phone-check .check-new {
+  border: 1px solid var(--line);
+  height: 50px;
+  color: var(--active-line);
+}
+#phone-check :is(.check-close, .check-new):hover {
+  background: var(--rule);
+  color: var(--ink);
+}
+#phone-check :is(label, p) {
+  color: var(--titanium);
+  font-size: 15px;
+}
+.check-image { margin: 12px 0 16px; }
+.check-image img {
+  width: 0;
+  flex: 1;
+  height: auto;
+  border-radius: 8px;
+  background: var(--shade);
+}
+.check-controls { display: grid; grid-template-columns: 36% 1fr; }
+#phone-code {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  font: 650 20px var(--font-text);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--mid);
+  border-radius: 8px;
+  text-align: center;
+  padding: 0 0 0 .18em;
+  letter-spacing: .18em;
+}
+#phone-code::placeholder { color: var(--mid); }
+#phone-code:focus { outline: var(--focus-ring); outline-offset: 2px; }
+#phone-code[aria-invalid="true"] { outline-color: #ffaba3; border-color: #ffaba3; }
+#phone-check button[type="submit"] {
+  background: var(--accent);
+  color: var(--on-accent);
+  min-height: 48px;
+}
+#phone-check button[type="submit"]:hover { background: var(--active-line); }
+#phone-check #check-note:not(:empty) {
+  margin-top: var(--space-3);
+  font-size: 14px;
+  color: #ffaba3;
+}
+#phone-check a { color: var(--active-line); }
+#phone-check .verified-number {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 10px;
+  font-size: clamp(20px, 6vw, 25px);
+  font-weight: 650;
+}
+@media (max-width: 370px) {
+  .check-controls { grid-template-columns: 37% 1fr; gap: 8px; }
+  #phone-check button[type="submit"] { font-size: 14px; padding: 0 4px; }
+}
+@media (max-height: 420px) {
+  #phone-check { padding-block: 12px; }
+  #phone-check header { margin-bottom: 4px; }
+  .check-image { margin-block: 6px 10px; }
+}
+@media (scripting: none) {
+  .contact-details button.contact-phone,
+  .quick-contact button.contact-phone { display: none; }
+}
